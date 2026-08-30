@@ -1,0 +1,42 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment files
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Python packaging
+*.egg-info/
+.dist/
+dist/
+build/
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+
+# Matplotlib / notebooks generated files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
