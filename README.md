@@ -139,7 +139,7 @@ El flujo del modelo es:
 
 En la práctica, los gradientes se calculan como:
 
-- $\frac{\partial J}{\partial w_j} = \frac{1}{m} \sum_{i=1}^{m} (\hat{y}_i - y_i) x_{ij}$
+- $\frac{\partial J}{\partial w_j} = \frac{1}{m} \sum_{i=1}^{m} (\hat{y}_i - y_i) \kern{5pt} x_i{}_j$
 - $\frac{\partial J}{\partial b} = \frac{1}{m} \sum_{i=1}^{m}(\hat{y}_i - y_i)$
 
 Esto significa que cada peso y el bias se actualizan restando el gradiente multiplicado por la tasa de aprendizaje, reduciendo así el costo en cada iteración.
