@@ -48,7 +48,6 @@ class LogisticRegressionGD:
 
     def predict(self, features, threshold=0.5):
         """Devuelve la clase predicha para cada muestra."""
-        features = np.asarray(features, dtype=float)
         probabilities = self.sigmoid(self.hypothesis(features))
         return (probabilities >= threshold).astype(int)
 
