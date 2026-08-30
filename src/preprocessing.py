@@ -34,7 +34,7 @@ def encode(data, numerical_cols, categorical_cols, means, stds):
 
     categorical = pd.concat(
         [
-            pd.get_dummies(data[column], prefix=column)
+            pd.get_dummies(data[column], prefix=column, dtype=float)
             for column in categorical_cols
         ],
         axis=1,

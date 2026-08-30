@@ -2,7 +2,7 @@ import numpy as np
 
 
 class LogisticRegressionGD:
-    """Regresion logistica binaria entrenada con descenso de gradiente."""
+    """Regresion logistica binaria entrenada con gradiente descendiente."""
 
     def __init__(self, learning_rate=0.05, epochs=15000, tolerance=1e-7):
         self.learning_rate = learning_rate
@@ -17,16 +17,14 @@ class LogisticRegressionGD:
         return np.dot(features, self.weights) + self.bias
 
     def sigmoid(self, z):
-        """Aplica la funcion sigmoid para convertir logits en probabilidades."""
+        """Aplica la funcion sigmoide para convertir logits en probabilidades."""
         return 1 / (1 + np.exp(-z))
 
     def cross_entropy(self, y_true, y_prob):
-        """Calcula la funcion de costo de entropia cruzada binaria."""
+        """Calcula la funcion de costo de entropia cruzada."""
         return -np.mean(y_true * np.log(y_prob) + (1 - y_true) * np.log(1 - y_prob))
 
     def fit(self, features, target):
-        features = np.asarray(features, dtype=float)
-        target = np.asarray(target, dtype=float)
         self.weights = np.zeros(features.shape[1])
         self.bias = 0.0
         self.loss_history = []
@@ -56,10 +54,7 @@ class LogisticRegressionGD:
 
 
 def binary_metrics(y_true, y_pred):
-    """Calcula metricas binarias."""
-    y_true = np.asarray(y_true, dtype=int)
-    y_pred = np.asarray(y_pred, dtype=int)
-
+    """Calcula metricas de rendimiento."""
     confusion_matrix = np.zeros((2, 2), dtype=int)
     for real_class, predicted_class in zip(y_true, y_pred):
         confusion_matrix[real_class, predicted_class] += 1
