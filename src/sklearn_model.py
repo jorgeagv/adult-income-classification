@@ -1,5 +1,5 @@
 import numpy as np
-from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import GradientBoostingClassifier
 
 from model import binary_metrics
 
@@ -26,47 +26,46 @@ def _find_best_threshold(y_true, probabilities):
 
 
 def train_sklearn_model(datasets):
-    """Entrena y selecciona una regresion logistica con scikit-learn."""
-    candidates = [
-        (0.1, None),
-        (1.0, None),
-        (10.0, None),
-        (0.1, {0: 1.0, 1: 1.25}),
-        (1.0, {0: 1.0, 1: 1.25}),
-        (10.0, {0: 1.0, 1: 1.25}),
-    ]
+    """Entrena modelo de GradientBoosting."""
+    train_features = datasets['X_train'].to_numpy()
+    validation_features = datasets['X_val'].to_numpy()
+    y_train = datasets['y_train'].to_numpy()
+    y_val = datasets['y_val'].to_numpy()
+
     best_model = None
     best_configuration = None
     best_score = -1.0
-    train_features = datasets['X_train'].to_numpy()
-    validation_features = datasets['X_val'].to_numpy()
-    target = datasets['y_train'].to_numpy()
 
-    for c_value, class_weight in candidates:
-        candidate = LogisticRegression(
-            C=c_value,
-            class_weight=class_weight,
-            max_iter=1000,
-            solver='lbfgs',
-            random_state=42,
-        )
-        candidate.fit(train_features, target)
-        probabilities = candidate.predict_proba(validation_features)[:, 1]
-        threshold = _find_best_threshold(
-            datasets['y_val'], probabilities
-        )
-        metrics = binary_metrics(
-            datasets['y_val'],
-            (probabilities >= threshold).astype(int),
-        )
-        score = _metric_score(metrics)
-        if score > best_score:
-            best_score = score
-            best_model = candidate
-            best_configuration = {
-                'C': c_value,
-                'class_weight': class_weight,
-                'threshold': threshold,
-            }
+    for n_estimators in [100, 150, 200]:
+        for learning_rate in [0.02, 0.05, 0.1]:
+            for max_depth in [1, 2, 3]:
+                for min_samples_split in [2, 4, 8]:
+                    candidate = GradientBoostingClassifier(
+                        n_estimators=n_estimators,
+                        learning_rate=learning_rate,
+                        max_depth=max_depth,
+                        min_samples_split=min_samples_split,
+                        random_state=42,
+                    )
+                    candidate.fit(train_features, y_train)
+                    probabilities = candidate.predict_proba(validation_features)[:, 1]
+                    threshold = _find_best_threshold(y_val, probabilities)
 
+                    validation_predictions = (probabilities >= threshold).astype(int)
+                    validation_metrics = binary_metrics(y_val, validation_predictions)
+                    score = _metric_score(validation_metrics)
+
+                    if score > best_score:
+                        best_score = score
+                        best_model = candidate
+                        best_configuration = {
+                            'model_name': 'GradientBoosting',
+                            'n_estimators': n_estimators,
+                            'learning_rate': learning_rate,
+                            'max_depth': max_depth,
+                            'min_samples_split': min_samples_split,
+                            'threshold': threshold,
+                        }
+
+    best_model.fit(train_features, y_train)
     return best_model, best_configuration

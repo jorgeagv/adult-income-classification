@@ -207,8 +207,8 @@ def main():
     )
     print(
         "Configuracion del framework: "
-        f"C={sklearn_configuration['C']}, "
-        f"class_weight={sklearn_configuration['class_weight']}, "
+        f"modelo={sklearn_configuration['model_name']}, "
+        f"hiperparametros={sklearn_configuration}, "
         f"umbral={sklearn_threshold:.2f}"
     )
     print_metrics_summary('Framework - Métricas de Entrenamiento', sklearn_train_metrics)
