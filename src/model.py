@@ -9,13 +9,11 @@ class LogisticRegressionGD:
         learning_rate=0.05,
         epochs=15000,
         tolerance=1e-7,
-        l2_strength=0.0,
         class_weight=None,
     ):
         self.learning_rate = learning_rate
         self.epochs = epochs
         self.tolerance = tolerance
-        self.l2_strength = l2_strength
         self.class_weight = class_weight
         self.weights = None
         self.bias = 0.0
@@ -58,18 +56,14 @@ class LogisticRegressionGD:
 
             weighted_errors = sample_weights * errors
             weight_gradient = np.dot(features.T, weighted_errors) / sample_weights.sum()
-            weight_gradient += self.l2_strength * self.weights
             bias_gradient = weighted_errors.sum() / sample_weights.sum()
             self.weights -= self.learning_rate * weight_gradient
             self.bias -= self.learning_rate * bias_gradient
 
-            current_loss = (
-                np.average(
-                    -target * np.log(probabilities)
-                    - (1 - target) * np.log(1 - probabilities),
-                    weights=sample_weights,
-                )
-                + self.l2_strength * np.sum(self.weights ** 2) / 2
+            current_loss = np.average(
+                -target * np.log(probabilities)
+                - (1 - target) * np.log(1 - probabilities),
+                weights=sample_weights,
             )
             self.loss_history.append(current_loss)
 

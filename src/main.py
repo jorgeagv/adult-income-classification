@@ -73,10 +73,9 @@ def find_best_threshold(y_true, probabilities):
 
 
 def find_best_hyperparameters(datasets):
-    """Busca learning rate y L2 con una configuracion rapida."""
+    """Busca learning rate y class_weight con una configuracion rapida."""
     search_epochs = 10000
     learning_rates = [0.05, 0.1]
-    l2_strengths = [0.0, 0.001]
     class_weights = [None, 'balanced', {0: 1.0, 1: 1.25}]
     best_configuration = None
     best_score = -1.0
@@ -85,37 +84,34 @@ def find_best_hyperparameters(datasets):
     target = datasets['y_train'].to_numpy()
 
     for learning_rate in learning_rates:
-        for l2_strength in l2_strengths:
-            for class_weight in class_weights:
-                candidate = LogisticRegressionGD(
-                    learning_rate=learning_rate,
-                    epochs=search_epochs,
-                    tolerance=1e-5,
-                    l2_strength=l2_strength,
-                    class_weight=class_weight,
-                )
-                candidate.fit(train_features, target)
-                probabilities = candidate.sigmoid(
-                    candidate.hypothesis(validation_features)
-                )
-                threshold = find_best_threshold(
-                    datasets['y_val'], probabilities
-                )
-                metrics = binary_metrics(
-                    datasets['y_val'],
-                    (probabilities >= threshold).astype(int),
-                )
-                score = metric_score(metrics)
-                if score > best_score:
-                    best_score = score
-                    best_configuration = {
-                        'learning_rate': learning_rate,
-                        'l2_strength': l2_strength,
-                        'class_weight': class_weight,
-                        'epochs': 20000,
-                        'threshold': threshold,
-                        'score': score,
-                    }
+        for class_weight in class_weights:
+            candidate = LogisticRegressionGD(
+                learning_rate=learning_rate,
+                epochs=search_epochs,
+                tolerance=1e-5,
+                class_weight=class_weight,
+            )
+            candidate.fit(train_features, target)
+            probabilities = candidate.sigmoid(
+                candidate.hypothesis(validation_features)
+            )
+            threshold = find_best_threshold(
+                datasets['y_val'], probabilities
+            )
+            metrics = binary_metrics(
+                datasets['y_val'],
+                (probabilities >= threshold).astype(int),
+            )
+            score = metric_score(metrics)
+            if score > best_score:
+                best_score = score
+                best_configuration = {
+                    'learning_rate': learning_rate,
+                    'class_weight': class_weight,
+                    'epochs': 20000,
+                    'threshold': threshold,
+                    'score': score,
+                }
 
     return best_configuration
 
@@ -147,7 +143,6 @@ def main():
     print(
         "Mejor configuracion: "
         f"learning_rate={configuration['learning_rate']}, "
-        f"l2_strength={configuration['l2_strength']}, "
         f"class_weight={configuration['class_weight']}, "
         f"epochs={configuration['epochs']}"
     )
@@ -155,7 +150,6 @@ def main():
     print("\nEntrenando modelo...")
     model = LogisticRegressionGD(
         learning_rate=configuration['learning_rate'],
-        l2_strength=configuration['l2_strength'],
         class_weight=configuration['class_weight'],
         epochs=configuration['epochs'],
         tolerance=1e-7,
