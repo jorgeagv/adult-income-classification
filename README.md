@@ -41,7 +41,8 @@ adult-income-classification/
 │   ├── eda.py
 │   ├── main.py
 │   ├── model.py
-│   └── preprocessing.py
+│   ├── preprocessing.py
+│   └── sklearn_model.py
 ├── README.md
 ├── report.pdf
 ├── requirements.txt
@@ -54,6 +55,7 @@ adult-income-classification/
 - `src/eda.py`: análisis exploratorio de datos, visualizaciones y revisión de distribución de variables.
 - `src/preprocessing.py`: limpieza, división estratificada, codificación y normalización de variables.
 - `src/model.py`: implementación del modelo de regresión logística y cálculo de métricas.
+- `src/sklearn_model.py`: implementación del modelo de Gradient Boosting, entrenamiento y cálculo de métricas.
 - `src/main.py`: flujo principal del proyecto, entrenamiento, evaluación e impresión de resultados.
 - `README.md`: documentación resumida del proyecto y guía de uso.
 - `report.pdf`: documento adicional con el análisis y conclusiones del proyecto.
@@ -69,6 +71,7 @@ Dependencias principales:
 - pandas
 - matplotlib
 - seaborn
+- scikit-learn
 
 ## Cómo correr el proyecto
 
@@ -112,9 +115,9 @@ Esto ejecutará:
 
 - carga del dataset
 - preprocesamiento
-- entrenamiento del modelo
+- entrenamiento de los modelos
 - impresión de métricas por conjunto
-- visualización de la matriz de confusión
+- visualización de las matrices de confusión
 - gráfico del costo durante el entrenamiento
 
 > Nota: el análisis exploratorio de datos (EDA) está comentado en el flujo principal. Si deseas ejecutarlo, debes quitar el comentario de la llamada correspondiente en `src/main.py` antes de correr el programa.
@@ -144,6 +147,12 @@ En la práctica, los gradientes se calculan como:
 
 Esto significa que cada peso y el bias se actualizan restando el gradiente multiplicado por la tasa de aprendizaje, reduciendo así el costo en cada iteración.
 
+## Modelo con framework
+
+Además de la implementación manual de regresión logística, el proyecto incluye una versión con framework basada en Gradient Boosting, que se usa como modelo final recomendado por su mejor equilibrio entre generalización y rendimiento en la clase positiva.
+
+Esta parte del proyecto se mantiene como una implementación práctica y reproducible del flujo con librerías, complementando la lógica manual sin reemplazar el objetivo del código original.
+
 ## Métricas de evaluación
 
 El modelo produce métricas clave para decidir su desempeño:
@@ -155,7 +164,6 @@ El modelo produce métricas clave para decidir su desempeño:
 - Matriz de confusión
 
 Estas métricas se observan tanto para entrenamiento, validación y prueba, con una salida legible por consola y gráficos para cada conjunto.
-
 ## Notas
 
 Este proyecto está pensado para fines educativos y de experimentación. La lógica fue construida de manera clara y explícita para facilitar la comprensión del proceso de aprendizaje supervisado.
